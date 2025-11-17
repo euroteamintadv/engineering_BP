@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeTwin - Relazione Tecnica e Business Case</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #003366;
+            --secondary-blue: #004d99;
+            --accent-green: #2d5f3f;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --text-dark: #1a1a1a;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--primary-blue);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+            border-bottom: 4px solid var(--accent-green);
+        }
+
+        header h1 {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        header .subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        header .meta {
+            font-size: clamp(0.85rem, 1.5vw, 1rem);
+            opacity: 0.8;
+            margin-top: 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--secondary-blue);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+        }
+
+        nav a:hover {
+            background-color: var(--accent-green);
+        }
+
+        /* Main Content */
+        main {
+            background-color: var(--primary-blue);
+            padding: 40px 0;
+            min-height: 100vh;
+        }
+
+        section {
+            margin-bottom: 50px;
+        }
+
+        /* Card Style (come nello screenshot) */
+        .content-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: clamp(20px, 4vw, 40px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            margin-bottom: 30px;
+        }
+
+        .content-card h2 {
+            color: var(--primary-blue);
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--accent-green);
+        }
+
+        .content-card h3 {
+            color: var(--secondary-blue);
+            font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .content-card h4 {
+            color: var(--accent-green);
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* Three Column Cards (come Piano di Implementazione) */
+        .three-col-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .phase-card {
+            background-color: var(--light-gray);
+            border-radius: 10px;
+            padding: 30px 20px;
+            text-align: center;
+            border-top: 4px solid var(--accent-green);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .phase-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .phase-card .icon {
+            font-size: 3rem;
+            color: var(--accent-green);
+            margin-bottom: 15px;
+        }
+
+        .phase-card h3 {
+            color: var(--primary-blue);
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            margin-bottom: 20px;
+        }
+
+        .phase-card p {
+            font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+            overflow-x: auto;
+            display: block;
+        }
+
+        table thead {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        table th, table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        table tbody tr:hover {
+            background-color: var(--light-gray);
+        }
+
+        table tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        /* Make table scrollable on mobile */
+        @media (max-width: 768px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+        }
+
+        /* Lists */
+        ul, ol {
+            margin: 15px 0 15px 25px;
+            line-height: 1.8;
+        }
+
+        ul li, ol li {
+            margin-bottom: 8px;
+        }
+
+        /* Info Box */
+        .info-box {
+            background-color: #e8f4f8;
+            border-left: 4px solid var(--secondary-blue);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .warning-box {
+            background-color: #fff3cd;
+            border-left: 4px solid #ff9800;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .success-box {
+            background-color: #d4edda;
+            border-left: 4px solid var(--accent-green);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        /* Footer Note */
+        .footer-note {
+            background-color: var(--secondary-blue);
+            color: var(--white);
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .footer-note p {
+            font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+            opacity: 0.9;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .three-col-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-card {
+                padding: 20px;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background-color: white;
+            }
+
+            nav, .footer-note {
+                display: none;
+            }
+
+            .content-card {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Utility classes */
+        .text-center { text-align: center; }
+        .mt-20 { margin-top: 20px; }
+        .mb-20 { margin-bottom: 20px; }
+        .strong { font-weight: bold; }
+        .italic { font-style: italic; }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>SafeTwin<sup style="font-size: 0.6em;">*</sup></h1>
+            <p class="subtitle">Relazione Tecnica e Business Case</p>
+            <p class="subtitle" style="font-size: 1.1em; margin-top: 10px;">
+                Seed-Stage Venture: Digital Twin Predittivo per Monitoraggio Infrastrutturale
+            </p>
+            <p class="subtitle" style="font-size: 1em; margin-top: 5px;">
+                Partnership Proposal per Todini Construction Group
+            </p>
+            <div class="meta">
+                <p><strong>Versione:</strong> 3.0 (Partnership Proposal Edition)</p>
+                <p><strong>Data:</strong> Novembre 2025</p>
+                <p><strong>Autori:</strong> Alberto Finelli (Software Architect & Founder), Dr. Michele Tafuni (Business Developer Consultant)</p>
+                <p style="margin-top: 15px; font-size: 0.85em; font-style: italic;">* Nome provvisorio - Brand in finalizzazione</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#executive">Executive Overview</a></li>
+                <li><a href="#opportunity">Opportunity Todini</a></li>
+                <li><a href="#business">Business Model</a></li>
+                <li><a href="#competitive">Competitive Landscape</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+                <li><a href="#validation">Validation</a></li>
+                <li><a href="#compliance">Compliance</a></li>
+                <li><a href="#roadmap">Roadmap Partnership</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+
+            <!-- Section 1: Executive Overview -->
+            <section id="executive">
+                <div class="content-card">
+                    <h2>1. Executive Overview (Partnership Context)</h2>
+                    
+                    <div class="success-box">
+                        <h3>Nota sulla Genesi del Progetto</h3>
+                        <p>Il presente documento rappresenta la sintesi di un percorso di sviluppo progettuale articolato in <strong>tre briefing tecnici con il Dr. Michele Tafuni</strong> (Business Developer Consultant), esperto in monitoraggio strutturale, geotecnico e idrologico per infrastrutture critiche.</p>
+                    </div>
+
+                    <h3>Stato Attuale del Progetto</h3>
+                    <p><strong>SafeTwin</strong> è una <strong>startup seed-stage</strong> che sviluppa una piattaforma SaaS per Digital Twin predittivo e monitoraggio infrastrutturale di cantieri e opere critiche.</p>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Parametro</th>
+                                <th>Valore</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Status</strong></td>
+                                <td>Pre-product, early-stage development</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Team Core</strong></td>
+                                <td>Alberto Finelli + Dr. Michele Tafuni</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Investimento Richiesto</strong></td>
+                                <td>€450-650K (seed round, 12-18 mesi)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Timeline MVP</strong></td>
+                                <td>6 mesi da closing funding</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ruolo Todini</strong></td>
+                                <td>Co-founder / Strategic Investor (20-40% equity)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Perché Todini come Partner Strategico</h3>
+                    <div class="three-col-grid">
+                        <div class="phase-card">
+                            <div class="icon">🎯</div>
+                            <h3>Domain Validation</h3>
+                            <p>Expertise Todini in monitoraggio infrastrutture garantisce credibilità tecnica immediata</p>
+                        </div>
+                        <div class="phase-card">
+                            <div class="icon">🏗️</div>
+                            <h3>Market Access</h3>
+                            <p>Portfolio cantieri Todini per pilot e validazione prodotto su opere reali</p>
+                        </div>
+                        <div class="phase-card">
+                            <div class="icon">🚀</div>
+                            <h3>Commercial Acceleration</h3>
+                            <p>Network ANCE, relazioni ANAS/RFI, co-marketing per go-to-market rapido</p>
+                        </div>
+                    </div>
+
+                    <h3>Value Proposition per Todini</h3>
+                    <ul>
+                        <li><strong>Differenziazione Competitiva:</strong> Tecnologia Digital Twin proprietaria per gare pubbliche</li>
+                        <li><strong>Riduzione Costi Operativi:</strong> 5-12% su cantieri Todini esistenti</li>
+                        <li><strong>Upside Equity:</strong> Ownership 20-40% con potenziale return 5-50x (€2-30M+ vs €400-600K)</li>
+                        <li><strong>Diversificazione Ricavi:</strong> Licensing SafeTwin ad altri contractor</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section 2: Opportunity per Todini -->
+            <section id="opportunity">
+                <div class="content-card">
+                    <h2>2. Opportunity per Todini Construction</h2>
+
+                    <h3>Partnership Strategica vs. Cliente Tradizionale</h3>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Scenario</th>
+                                <th>Investimento</th>
+                                <th>Costi 5 anni</th>
+                                <th>Upside Equity</th>
+                                <th>Total Net Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Cliente (Opzione A)</strong></td>
+                                <td>€0</td>
+                                <td>€1.1M (licenze)</td>
+                                <td>€0</td>
+                                <td style="color: #d32f2f;"><strong>-€1.1M</strong></td>
+                            </tr>
+                            <tr style="background-color: #d4edda;">
+                                <td><strong>Co-Founder (Opzione B)</strong></td>
+                                <td>€500K</td>
+                                <td>€0 (incluso)</td>
+                                <td>€5-25M</td>
+                                <td style="color: #2d5f3f;"><strong>+€4.5-24.5M</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Casi Comparabili: Contractor-Turned-Tech-Investor</h3>
+                    
+                    <div class="three-col-grid">
+                        <div class="phase-card">
+                            <h3>🇫🇷 Vinci + Axione</h3>
+                            <p><strong>2008:</strong> Co-founding<br>
+                            <strong>2019:</strong> Exit €1.5B<br>
+                            <strong>Return:</strong> >100x</p>
+                        </div>
+                        <div class="phase-card">
+                            <h3>🇫🇷 Bouygues + Colas Digital</h3>
+                            <p><strong>2017:</strong> Incubazione<br>
+                            <strong>2023:</strong> Val. €200M+<br>
+                            <strong>Status:</strong> Business unit strategica</p>
+                        </div>
+                        <div class="phase-card">
+                            <h3>🇩🇪 HOCHTIEF + NEXPLORE</h3>
+                            <p><strong>2018:</strong> Corporate VC<br>
+                            <strong>2024:</strong> Portfolio €150M+<br>
+                            <strong>Exit:</strong> Multiple 5-15x</p>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <p><strong>Todini potrebbe replicare questo modello con SafeTwin</strong> su scala italiana/europea, entrando early in startup seed-stage con potenziale upside significativo.</p>
+                    </div>
+
+                    <h3>Rischi e Mitigazioni per Todini</h3>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rischio</th>
+                                <th>Probabilità</th>
+                                <th>Impatto</th>
+                                <th>Mitigazione</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Startup fallisce</td>
+                                <td>30-40%</td>
+                                <td>Alto</td>
+                                <td>• Investimento <1% fatturato Todini<br>• Funding in tranches<br>• Board seat monitoring</td>
+                            </tr>
+                            <tr>
+                                <td>Prodotto non funziona</td>
+                                <td>20-30%</td>
+                                <td>Medio</td>
+                                <td>• Pilot interno validazione<br>• MVP in 6 mesi<br>• Expertise Dr. Tafuni</td>
+                            </tr>
+                            <tr>
+                                <td>Competitor copia</td>
+                                <td>40-50%</td>
+                                <td>Medio</td>
+                                <td>• IP protection (brevetti)<br>• Time-to-market 6 mesi<br>• Network effect dati</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section 3: Business Model -->
+            <section id="business">
+                <div class="content-card">
+                    <h2>3. Business Model & Pricing</h2>
+
+                    <h3>Modelli di Licensing</h3>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tier</th>
+                                <th>Asset/Cantieri</th>
+                                <th>Prezzo/Anno</th>
+                                <th>Highlights</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Professional</strong></td>
+                                <td>4-10</td>
+                                <td><strong>€95K</strong></td>
+                                <td>200 sensori, Digital Twin 3D, AI, 10 users</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Enterprise</strong></td>
+                                <td>11-50</td>
+                                <td><strong>€220K</strong></td>
+                                <td>Sensori illimitati, predictive, white-label, ERP integration</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Enterprise Plus</strong></td>
+                                <td>>50</td>
+                                <td><strong>Custom</strong></td>
+                                <td>On-premise, SLA 99.9%, custom ML, 24/7 support</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>ROI Caso Studio: Contractor 10 Cantieri (€200M fatturato)</h3>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Voce</th>
+                                <th>Baseline</th>
+                                <th>Con SafeTwin</th>
+                                <th>Risparmio Annuo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Ritardi non previsti</td>
+                                <td>€10M/anno</td>
+                                <td>-15%</td>
+                                <td style="color: #2d5f3f;"><strong>€1,500,000</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Ispezioni manuali</td>
+                                <td>1,200 × €800</td>
+                                <td>-40%</td>
+                                <td style="color: #2d5f3f;"><strong>€384,000</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Near-miss HSE</td>
+                                <td>€500K/anno</td>
+                                <td>-50%</td>
+                                <td style="color: #2d5f3f;"><strong>€250,000</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Dispute con DL</td>
+                                <td>€300K/anno</td>
+                                <td>-60%</td>
+                                <td style="color: #2d5f3f;"><strong>€180,000</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Inefficienza fleet</td>
+                                <td>15% downtime</td>
+                                <td>-30%</td>
+                                <td style="color: #2d5f3f;"><strong>€450,000</strong></td>
+                            </tr>
+                            <tr style="background-color: #d4edda;">
+                                <td colspan="3" style="text-align: right;"><strong>TOTALE BENEFICI</strong></td>
+                                <td style="color: #2d5f3f; font-size: 1.2em;"><strong>€2,764,000</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="success-box text-center">
+                        <p style="font-size: 1.3em;"><strong>ROI Anno 1: 806%</strong></p>
+                        <p>Costo SafeTwin: €305K | Risparmio netto: €2,459K | Payback: 1.3 mesi</p>
+                    </div>
+
+                    <h3>Investment Terms per Todini (Summary)</h3>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Parametro</th>
+                                <th>Valore Proposto</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Valutazione Pre-Money</td>
+                                <td>€1.8-2.2M</td>
+                            </tr>
+                            <tr>
+                                <td>Investment Amount Todini</td>
+                                <td>€400-600K</td>
+                            </tr>
+                            <tr>
+                                <td>Equity Stake Todini</td>
+                                <td>20-35% (post-money)</td>
+                            </tr>
+                            <tr>
+                                <td>Vesting Schedule</td>
+                                <td>4 anni, 1 anno cliff</td>
+                            </tr>
+                            <tr>
+                                <td>Board Composition</td>
+                                <td>5 seats: 2 Todini, 2 Finelli, 1 Investor/Advisor</td>
+                            </tr>
+                            <tr>
+                                <td>Liquidation Preference</td>
+                                <td>1x non-participating</td>
+                            </tr>
+                            <tr>
+                                <td>Protective Provisions</td>
+                                <td>Veto Todini su: M&A, capital raise >€1M, dissolution</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section 4: Competitive Landscape -->
+            <section id="competitive">
+                <div class="content-card">
+                    <h2>4. Competitive Landscape</h2>
+
+                    <h3>Matrice Valore Competitivo</h3>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Capability</th>
+                                <th>SafeTwin</th>
+                                <th>Bentley</th>
+                                <th>Autodesk</th>
+                                <th>SAP/Oracle</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>AI Predittiva</td>
+                                <td style="color: #2d5f3f;">✓✓✓</td>
+                                <td>✓</td>
+                                <td style="color: #d32f2f;">✗</td>
+                                <td>✓</td>
+                            </tr>
+                            <tr>
+                                <td>Digital Twin 3D</td>
+                                <td style="color: #2d5f3f;">✓✓✓</td>
+                                <td style="color: #2d5f3f;">✓✓✓</td>
+                                <td style="color: #2d5f3f;">✓✓✓</td>
+                                <td style="color: #d32f2f;">✗</td>
+                            </tr>
+                            <tr>
+                                <td>Construction Workflow</td>
+                                <td style="color: #2d5f3f;">✓✓✓</td>
+                                <td>✓</td>
+                                <td>✓✓</td>
+                                <td style="color: #d32f2f;">✗</td>
+                            </tr>
+                            <tr>
+                                <td>Contabilità/SAL</td>
+                                <td style="color: #2d5f3f;">✓✓✓</td>
+                                <td style="color: #d32f2f;">✗</td>
+                                <td>✓</td>
+                                <td style="color: #2d5f3f;">✓✓✓</td>
+                            </tr>
+                            <tr>
+                                <td>Fleet Tracking</td>
+                                <td style="color: #2d5f3f;">✓✓✓</td>
+                                <td style="color: #d32f2f;">✗</td>
+                                <td style="color: #d32f2f;">✗</td>
+                                <td>✓</td>
+                            </tr>
+                            <tr style="background-color: #e8f4f8;">
+                                <td><strong>Time to Value</strong></td>
+                                <td style="color: #2d5f3f;"><strong>3-6 mesi</strong></td>
+                                <td>12-18 mesi</td>
+                                <td>6-12 mesi</td>
+                                <td>24+ mesi</td>
+                            </tr>
+                            <tr style="background-color: #e8f4f8;">
+                                <td><strong>Pricing</strong></td>
+                                <td style="color: #2d5f3f;"><strong>€95-220K</strong></td>
+                                <td>€500K+</td>
+                                <td>€200-400K</td>
+                                <td>€500K-2M</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="success-box text-center">
+                        <p style="font-size: 1.2em;"><strong>Posizionamento Unico SafeTwin</strong></p>
+                        <p>"80% del valore in 20% del tempo e del costo vs competitor enterprise"</p>
+                    </div>
+
+                    <h3>Moat Difendibile</h3>
+                    <ul>
+                        <li><strong>Moat Tecnologico:</strong> Sensor fusion multi-domain proprietario, AI vertical-specific</li>
+                        <li><strong>Moat di Dati:</strong> Network effect (20-30 cantieri = massa critica benchmark)</li>
+                        <li><strong>Moat Integrazione:</strong> Switching cost €50-150K + disruption operativa</li>
+                        <li><strong>Moat Ecosystem:</strong> Certificazioni vendor, integrazioni profonde BIM</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section 5: Architecture -->
+            <section id="architecture">
+                <div class="content-card">
+                    <h2>5. System Architecture</h2>
+
+                    <h3>Architettura Cloud-Native</h3>
+                    <p>SafeTwin è progettata come piattaforma <strong>cloud-native, microservices-based</strong> e <strong>multi-tenant</strong>.</p>
+
+                    <div class="three-col-grid">
+                        <div class="phase-card">
+                            <div class="icon">🔌</div>
+                            <h3>Edge Layer</h3>
+                            <p>Sensori IoT (LoRaWAN, NB-IoT, 4G/5G)<br>Edge gateway, buffer locale</p>
+                        </div>
+                        <div class="phase-card">
+                            <div class="icon">☁️</div>
+                            <h3>Cloud Layer</h3>
+                            <p>MQTT Broker, Node-RED<br>TimescaleDB (1M+ points/sec)<br>ML Service Python</p>
+                        </div>
+                        <div class="phase-card">
+                            <div class="icon">📊</div>
+                            <h3>Presentation</h3>
+                            <p>Dashboard Grafana + React<br>PWA mobile<br>Digital Twin 3D</p>
+                        </div>
+                    </div>
+
+                    <h3>Tipologie Sensori Supportati</h3>
+                    <ul>
+                        <li><strong>Strutturali:</strong> Strain gauges, accelerometri, vibrometri, fessurimetri</li>
+                        <li><strong>Geotecnici:</strong> Inclinometri, piezometri, celle di carico, TDR</li>
+                        <li><strong>Idrologici:</strong> Radar livello acqua, pluviometri, sensori portata</li>
+                        <li><strong>Ambientali:</strong> Stazioni meteo, sensori polveri (PM10/PM2.5), rumore</li>
+                        <li><strong>Video:</strong> Telecamere HD/IR (RTSP), webcam AI (computer vision)</li>
+                        <li><strong>Safety:</strong> Caschi/giubbotti connessi, sensori uomo a terra</li>
+                        <li><strong>Droni/LIDAR:</strong> Fotogrammetria, point-cloud, ortofoto</li>
+                    </ul>
+
+                    <h3>AI/ML Predictive Engine</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Modello</th>
+                                <th>Applicazione</th>
+                                <th>Output</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Isolation Forest</td>
+                                <td>Anomaly detection unsupervised</td>
+                                <td>Alert real-time anomalie</td>
+                            </tr>
+                            <tr>
+                                <td>LSTM Autoencoder</td>
+                                <td>Pattern non-lineari serie temporali</td>
+                                <td>Anomalie complesse</td>
+                            </tr>
+                            <tr>
+                                <td>ARIMA / Prophet</td>
+                                <td>Forecasting univariato</td>
+                                <td>Previsioni 24-48h</td>
+                            </tr>
+                            <tr>
+                                <td>VAR / LSTM Multivariate</td>
+                                <td>Forecasting multivariato</td>
+                                <td>Correlazioni parametri</td>
+                            </tr>
+                            <tr>
+                                <td>Risk Scoring Custom</td>
+                                <td>Indice rischio composito</td>
+                                <td>Score 0-100 per asset</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Digital Twin: 3 Livelli</h3>
+                    <ol>
+                        <li><strong>Asset Twin:</strong> Geometrico-strutturale da BIM (IFC/Revit), laser scanner, droni</li>
+                        <li><strong>Operational Twin:</strong> Asset + dati real-time (sensori, mappe termiche, isocurve)</li>
+                        <li><strong>Predictive Twin:</strong> Operational + simulazioni what-if, forecast multi-scenario</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- Section 6: Validation -->
+            <section id="validation">
+                <div class="content-card">
+                    <h2>6. Claim Validation & Scientific Methodology</h2>
+
+                    <div class="warning-box">
+                        <h3>⚠️ Nota Importante per Partnership Evaluation</h3>
+                        <p>I claim quantitativi presentati (riduzione ritardi 10-25%, costi 5-12%, etc.) sono basati su:</p>
+                        <ul>
+                            <li>Studi di settore e letteratura scientifica</li>
+                            <li>Modelli teorici validati con Dr. Michele Tafuni</li>
+                            <li>Benchmarking vs competitor esistenti</li>
+                        </ul>
+                        <p><strong>Status Validazione:</strong></p>
+                        <ul>
+                            <li>❌ <strong>Non ancora validati su campo</strong> (prodotto in sviluppo)</li>
+                            <li>⏳ <strong>Validazione prevista tramite pilot Todini</strong> (Q2-Q3 2026)</li>
+                            <li>✅ Metodologia scientifica robusta (pubblicabile post-pilot)</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>Todini come co-founder assume rischio tecnologico</strong> (prodotto da validare) in cambio di <strong>upside equity</strong> (20-35% ownership vs 0% come cliente).</p>
+                    </div>
+
+                    <h3>Framework SMART+V</h3>
+                    <p>Tutti i claim SafeTwin seguono il framework:</p>
+                    <ul>
+                        <li><strong>S</strong>pecific: metrica precisa</li>
+                        <li><strong>M</strong>easurable: quantificabile oggettivamente</li>
+                        <li><strong>A</strong>chievable: realisticamente raggiungibile</li>
+                        <li><strong>R</strong>elevant: materiale per decision maker</li>
+                        <li><strong>T</strong>ime-bound: orizzonte temporale definito</li>
+                        <li><strong>V</strong>erifiable: riproducibile da terze parti</li>
+                    </ul>
+
+                    <h3>Claim Primari e Timeline Validazione</h3>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Claim</th>
+                                <th>Metodologia</th>
+                                <th>Validazione Prevista</th>
+                                <th>Timeline</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>"Ritardi -10-25%"</strong></td>
+                                <td>Studio quasi-sperimentale 12 cantieri</td>
+                                <td>Paper <em>Automation in Construction</em></td>
+                                <td>Q4 2026</td>
+                            </tr>
+                            <tr>
+                                <td><strong>"Costi -5-12%"</strong></td>
+                                <td>Cost-benefit analysis causale</td>
+                                <td>≥5 casi studio + revisione esterna</td>
+                                <td>Q3-Q4 2026</td>
+                            </tr>
+                            <tr>
+                                <td><strong>"Ispezioni -30-50%"</strong></td>
+                                <td>CBM vs TBM con audit safety</td>
+                                <td>False negative <2%, 12 mesi dati</td>
+                                <td>Q2-Q4 2026</td>
+                            </tr>
+                            <tr>
+                                <td><strong>"Allarmi <60sec"</strong></td>
+                                <td>Stress test 1,000 eventi/min</td>
+                                <td>P95 <60sec, edge-first</td>
+                                <td>Q1 2026</td>
+                            </tr>
+                            <tr>
+                                <td><strong>"Previsioni 24-48h"</strong></td>
+                                <td>LSTM + ARIMA + backtesting</td>
+                                <td>Precision >70%, Recall >85%</td>
+                                <td>Q3-Q4 2026</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="info-box">
+                        <p><strong>Il pilot Todini sarà critico per:</strong></p>
+                        <ol>
+                            <li>Dimostrare value proposition con dati reali</li>
+                            <li>Refinare algoritmi AI su casistiche Todini</li>
+                            <li>Generare case study per go-to-market</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 7: Compliance -->
+            <section id="compliance">
+                <div class="content-card">
+                    <h2>7. Compliance, Certifications & Governance</h2>
+
+                    <h3>Privacy & Security</h3>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Certificazione</th>
+                                <th>Status</th>
+                                <th>Timeline</th>
+                                <th>Costo Stimato</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>GDPR Compliant by Design</td>
+                                <td style="color: #2d5f3f;">✅ Operativo</td>
+                                <td>—</td>
+                                <td>€0 (built-in)</td>
+                            </tr>
+                            <tr>
+                                <td>ISO 27001:2022</td>
+                                <td style="color: #ff9800;">🟡 In pianificazione</td>
+                                <td>Q2 2026</td>
+                                <td>€40-60K</td>
+                            </tr>
+                            <tr>
+                                <td>SOC 2 Type II</td>
+                                <td>🔵 Pianificato</td>
+                                <td>Q4 2026</td>
+                                <td>€80-120K</td>
+                            </tr>
+                            <tr>
+                                <td>ISO 27701 (Privacy)</td>
+                                <td>🔵 Post ISO 27001</td>
+                                <td>Q1 2027</td>
+                                <td>€30-40K</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Settore Costruzioni</h3>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Conformità</th>
+                                <th>Dettagli</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>NTC 2018</strong></td>
+                                <td>Report PDF conformi Cap. 9, integrazione modelli FEA</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Linee Guida MIT Ponti</strong></td>
+                                <td>Calcolo CdA automatico, sistema allertamento Livelli 1-4</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Normativa Ferroviaria</strong></td>
+                                <td>Interfacciamento ACC RFI/ANSFISA, target SIL 2</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Normativa Dighe</strong></td>
+                                <td>Integrazione pendolini, piezometri, export Registro Dighe</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>EU AI Act & Appalti Pubblici</h3>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Requisito</th>
+                                <th>Status</th>
+                                <th>Timeline</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>EU AI Act (HIGH-RISK)</td>
+                                <td style="color: #ff9800;">🟡 In preparazione</td>
+                                <td>Q3 2027</td>
+                            </tr>
+                            <tr>
+                                <td>Cloud ACN QC2</td>
+                                <td style="color: #ff9800;">🟡 In qualificazione</td>
+                                <td>Q3 2026</td>
+                            </tr>
+                            <tr>
+                                <td>MEPA/Consip</td>
+                                <td>⏳ Pianificato</td>
+                                <td>2027</td>
+                            </tr>
+                            <tr>
+                                <td>AGID Software PA</td>
+                                <td style="color: #2d5f3f;">✅ Conforme</td>
+                                <td>—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="info-box">
+                        <p><strong>Investimento totale certificazioni 2025-2027:</strong> €410-660K (incluso in use of funds seed round)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 8: Roadmap Partnership -->
+            <section id="roadmap">
+                <div class="content-card">
+                    <h2>8. Roadmap Partnership Todini</h2>
+
+                    <h3>Piano di Implementazione</h3>
+                    
+                    <div class="three-col-grid">
+                        <div class="phase-card">
+                            <div class="icon">🚀</div>
+                            <h3>FASE 1: Progetto Pilota</h3>
+                            <p><strong>6 mesi</strong></p>
+                            <p>Implementazione su 1 cantiere Todini pilota</p>
+                            <p style="margin-top: 15px; font-size: 0.9em;">
+                                • 10-15 sensori + 1 webcam AI<br>
+                                • Dashboard live<br>
+                                • Training team Todini<br>
+                                • Validazione KPI
+                            </p>
+                        </div>
+                        
+                        <div class="phase-card">
+                            <div class="icon">🎓</div>
+                            <h3>FASE 2: Formazione</h3>
+                            <p><strong>2 sessioni + follow-up</strong></p>
+                            <p>Training completo del personale Todini</p>
+                            <p style="margin-top: 15px; font-size: 0.9em;">
+                                • PM, HSE, Ingegneri<br>
+                                • Linee guida interne<br>
+                                • Integrazione workflow<br>
+                                • Calibrazione soglie
+                            </p>
+                        </div>
+                        
+                        <div class="phase-card">
+                            <div class="icon">📈</div>
+                            <h3>FASE 3: Scalabilità</h3>
+                            <p><strong>6-12 mesi</strong></p>
+                            <p>Soluzione white-label disponibile</p>
+                            <p style="margin-top: 15px; font-size: 0.9em;">
+                                • Estensione altri cantieri<br>
+                                • White-label Todini<br>
+                                • Integrazione ERP/CMMS<br>
+                                • Scale-up commerciale
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="info-box text-center">
+                        <p><strong>💡 Impegno risorse Todini:</strong> da definire in base al cantiere pilota selezionato</p>
+                    </div>
+
+                    <h3>Timeline Dettagliata Partnership</h3>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fase</th>
+                                <th>Attività</th>
+                                <th>Durata</th>
+                                <th>Deliverable</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Fase 0: Valutazione</strong></td>
+                                <td>Revisione documenti + Q&A management Todini</td>
+                                <td>4 settimane</td>
+                                <td>Go/No-Go decision</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fase 1: Negoziazione</strong></td>
+                                <td>Term sheet + Due diligence reciproca</td>
+                                <td>4 settimane</td>
+                                <td>Term sheet firmato</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fase 2: Legale</strong></td>
+                                <td>Costituzione S.r.l. + Accordi definitivi</td>
+                                <td>4 settimane</td>
+                                <td>Società costituita, funding erogato</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fase 3: MVP Development</strong></td>
+                                <td>Sviluppo core platform + AI + dashboard</td>
+                                <td>6 mesi</td>
+                                <td>MVP funzionante (demo-ready)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fase 4: Pilot Todini</strong></td>
+                                <td>Deploy cantiere + training + raccolta dati</td>
+                                <td>6 mesi</td>
+                                <td>Pilot report con ROI validato</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fase 5: Scale & GTM</strong></td>
+                                <td>Certificazioni + onboarding clienti esterni</td>
+                                <td>8 mesi</td>
+                                <td>€800K-1.2M ARR, break-even Q4 2027</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fase 6: Series A</strong></td>
+                                <td>Fundraising + expansion team + int'l</td>
+                                <td>6 mesi</td>
+                                <td>Series A closed, scale-up phase</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Impegni Reciproci</h3>
+                    
+                    <div class="three-col-grid" style="margin-top: 30px;">
+                        <div class="phase-card" style="grid-column: 1 / -1;">
+                            <h3 style="color: var(--primary-blue);">✅ Todini si impegna a:</h3>
+                            <ul style="text-align: left; max-width: 800px; margin: 20px auto;">
+                                <li>Funding seed €400-600K (tranches milestone-based)</li>
+                                <li>Accesso a 1-2 cantieri per pilot (6-12 mesi)</li>
+                                <li>Supporto commerciale (intro ANCE, altri contractor, committenti)</li>
+                                <li>Mentorship tecnica (Dr. Tafuni + team Todini)</li>
+                                <li>Board seat + strategic oversight</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="three-col-grid">
+                        <div class="phase-card" style="grid-column: 1 / -1;">
+                            <h3 style="color: var(--primary-blue);">✅ SafeTwin si impegna a:</h3>
+                            <ul style="text-align: left; max-width: 800px; margin: 20px auto;">
+                                <li>Sviluppo MVP entro 6 mesi da funding</li>
+                                <li>Pilot Todini prioritario (vs altri clienti)</li>
+                                <li>Reporting mensile a board (financials, KPI, roadmap)</li>
+                                <li>Diritto prima offerta Todini su white-label esclusivo Italia</li>
+                                <li>Vesting shares (4 anni) = allineamento long-term</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h3>Exit Scenarios (5-7 anni)</h3>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Scenario</th>
+                                <th>Valutazione</th>
+                                <th>Todini Stake (30%)</th>
+                                <th>Return Multiple</th>
+                                <th>Probabilità</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>A: Acquisition da incumbent</strong></td>
+                                <td>€15-30M</td>
+                                <td>€4.5-9M</td>
+                                <td style="color: #2d5f3f;"><strong>7.5-15x</strong></td>
+                                <td>60%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>B: Standalone scale-up</strong></td>
+                                <td>€50-100M</td>
+                                <td>€15-30M</td>
+                                <td style="color: #2d5f3f;"><strong>25-50x</strong></td>
+                                <td>30%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>C: Fail / acqui-hire</strong></td>
+                                <td>€0-2M</td>
+                                <td>€0-0.6M</td>
+                                <td style="color: #d32f2f;"><strong>0-1x</strong></td>
+                                <td>10%</td>
+                            </tr>
+                            <tr style="background-color: #d4edda;">
+                                <td colspan="2"><strong>Expected Value (probability-weighted)</strong></td>
+                                <td><strong>€10.8M</strong></td>
+                                <td style="color: #2d5f3f;"><strong>21.6x</strong></td>
+                                <td>—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="success-box text-center">
+                        <p style="font-size: 1.3em;"><strong>Expected Return: €10.8M vs €500K investment = 21.6x</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 9: Conclusioni -->
+            <section>
+                <div class="content-card">
+                    <h2>Conclusioni</h2>
+
+                    <p style="font-size: 1.1em; line-height: 1.8;">
+                        La presente Relazione Tecnica formalizza la proposta di <strong>partnership strategica tra SafeTwin e Todini Construction Group</strong>, che consentirebbe a Todini di:
+                    </p>
+
+                    <ul style="font-size: 1.05em; line-height: 1.8; margin: 20px 0;">
+                        <li>Differenziarsi competitivamente con tecnologia proprietaria Digital Twin</li>
+                        <li>Generare ROI come equity holder (exit 5-7 anni, potenziale 5-50x)</li>
+                        <li>Beneficiare come early adopter (riduzione costi operativi 5-12%)</li>
+                        <li>Posizionarsi come leader innovazione settore costruzioni Italia</li>
+                    </ul>
+
+                    <div class="info-box">
+                        <p><strong>Rischio vs Upside:</strong></p>
+                        <p>Il rischio (€400-600K investimento) è proporzionale al potenziale upside (€2-30M+ in 5-7 anni), con il vantaggio aggiuntivo di controllo strategico tramite board seat e influenza su product roadmap.</p>
+                    </div>
+
+                    <div class="success-box text-center" style="margin-top: 30px;">
+                        <h3>Prossimi Passi</h3>
+                        <p style="font-size: 1.1em; margin-top: 15px;">
+                            <strong>1.</strong> Revisione Business Plan dettagliato<br>
+                            <strong>2.</strong> Organizzazione meeting con management Todini per presentazione formale<br>
+                            <strong>3.</strong> Go/No-Go decision entro 4 settimane
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Appendici -->
+            <section>
+                <div class="content-card">
+                    <h2>Appendici</h2>
+
+                    <h3>Appendice A: Glossario Tecnico</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Termine</th>
+                                <th>Definizione</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>AI (Artificial Intelligence)</strong></td>
+                                <td>Insieme di tecniche per automatizzare compiti cognitivi complessi</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Anomaly Detection</strong></td>
+                                <td>Tecniche per identificare pattern atipici nei dati</td>
+                            </tr>
+                            <tr>
+                                <td><strong>BIM (Building Information Modeling)</strong></td>
+                                <td>Rappresentazione digitale informativa e collaborativa di un'opera</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Digital Twin</strong></td>
+                                <td>Replica digitale dinamica di un asset fisico, alimentata da dati real-time</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Edge Computing</strong></td>
+                                <td>Elaborazione dati in prossimità del luogo di generazione (sensori)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>MQTT</strong></td>
+                                <td>Protocollo messaggistica publish/subscribe ottimizzato per IoT</td>
+                            </tr>
+                            <tr>
+                                <td><strong>SHM (Structural Health Monitoring)</strong></td>
+                                <td>Monitoraggio continuo dello stato di salute strutturale</td>
+                            </tr>
+                            <tr>
+                                <td><strong>TSDB (Time Series Database)</strong></td>
+                                <td>Database ottimizzato per dati indicizzati temporalmente</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3 style="margin-top: 40px;">Appendice B: Team Bios</h3>
+                    
+                    <div style="margin-top: 20px;">
+                        <h4>Alberto Finelli - Software Architect & Founder</h4>
+                        <p><em>[Da completare con CV dettagliato, progetti precedenti, competenze tecniche]</em></p>
+                    </div>
+
+                    <div style="margin-top: 30px;">
+                        <h4>Dr. Michele Tafuni - Business Developer Consultant</h4>
+                        <p><em>[Da completare con CV dettagliato, expertise monitoraggio infrastrutture, esperienze rilevanti]</em></p>
+                    </div>
+
+                    <h3 style="margin-top: 40px;">Appendice C: Reference Materials</h3>
+                    <ul>
+                        <li>Paper scientifici citati (da allegare post-pilot)</li>
+                        <li>Benchmark competitor (Bentley, Autodesk, SAP, Worldsensing)</li>
+                        <li>Normative di riferimento:
+                            <ul>
+                                <li>NTC 2018 (D.M. 17 Gennaio 2018)</li>
+                                <li>Linee Guida MIT Ponti (DM 578/2020)</li>
+                                <li>EU AI Act (Regulation 2024/1689)</li>
+                                <li>GDPR (Regolamento UE 2016/679)</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <div class="footer-note">
+        <div class="container">
+            <p><strong>SafeTwin S.r.l. (in costituzione)</strong> © 2025</p>
+            <p style="margin-top: 10px;">Confidenziale – Solo per valutazione Todini Construction Group</p>
+            <p style="margin-top: 10px; font-style: italic;">Nome "SafeTwin" provvisorio – Brand definitivo in fase di finalizzazione</p>
+            <p style="margin-top: 20px; font-size: 0.9em;">
+                <strong>Contatti:</strong><br>
+                Alberto Finelli: alberto.finelli@safetwin.tech<br>
+                Web: www.safetwin.tech (in preparazione)
+            </p>
+        </div>
+    </div>
+
+    <!-- Smooth scroll script -->
+    <script>
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>">
+                <div class="content-card">
+                    <h
